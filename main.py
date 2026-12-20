@@ -7,6 +7,8 @@ water turn the seasoning packet into a silky sauce instead of a thin broth.
 import os
 from pathlib import Path
 
+MAX_CHARS = 180
+
 # Built from its two moves — the whisk, then the toss — so the technique
 # reads in the order a home cook actually performs it.
 _TECHNIQUE = (
@@ -21,9 +23,9 @@ ENTRY = f"{_TECHNIQUE}, {_PAYOFF}"
 
 
 def validate(sentence: str) -> str:
-    """Enforce the bounty rules: one English sentence, 1-180 characters."""
-    if not 1 <= len(sentence) <= 180:
-        raise ValueError(f"entry must be 1-180 characters, got {len(sentence)}")
+    """Enforce the bounty rules: one English sentence, 1-MAX_CHARS characters."""
+    if not 1 <= len(sentence) <= MAX_CHARS:
+        raise ValueError(f"entry must be 1-{MAX_CHARS} characters, got {len(sentence)}")
     if not sentence.endswith(".") or sentence.count(".") != 1:
         raise ValueError("entry must be exactly one sentence ending in a period")
     if "\n" in sentence:
